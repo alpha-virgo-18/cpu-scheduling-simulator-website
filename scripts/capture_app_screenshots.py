@@ -1,23 +1,31 @@
 r"""Capture fresh screenshots of the desktop app for the website.
 
-Usage (from the project folder, with the app's virtual environment):
-    venv\Scripts\python.exe website\scripts\capture_app_screenshots.py [output_folder]
+Usage (from this repository, with the desktop app's virtual environment):
+    ..\CPU_Scheduling_Simulator\venv\Scripts\python.exe scripts\capture_app_screenshots.py [output_folder]
+
+The app is expected in ..\CPU_Scheduling_Simulator (set CPU_SIM_APP_DIR to use another folder).
 
 The app is started off-screen with a temporary database in the system temp folder
 (deleted afterwards). A demo account ("Demo Student", demo@example.com) and the
 built-in sample datasets are used, so no personal data appears in the images.
 The app's own files are only read, never changed. Default output folder:
-website/scripts/.captures (ignored by Git); then run `npm run images` in website/.
+scripts/.captures (ignored by Git); then run `npm run images`.
 """
 from __future__ import annotations
 
 import gc
+import os
 import sys
 import tempfile
 from dataclasses import replace
 from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parents[2]
+WEBSITE_DIR = Path(__file__).resolve().parents[1]
+# The desktop app's folder: CPU_SIM_APP_DIR if set, else the sibling folder
+# ..\\CPU_Scheduling_Simulator next to this repository.
+PROJECT_DIR = Path(os.environ.get("CPU_SIM_APP_DIR", WEBSITE_DIR.parent / "CPU_Scheduling_Simulator")).resolve()
+if not (PROJECT_DIR / "main.py").is_file():
+    sys.exit(f"Desktop app not found in {PROJECT_DIR}; set CPU_SIM_APP_DIR to its folder.")
 sys.path.insert(0, str(PROJECT_DIR))
 
 DEFAULT_OUT = Path(__file__).resolve().parent / ".captures"

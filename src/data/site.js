@@ -30,6 +30,15 @@ export const repo = {
   },
 };
 
+// This website's own source code (a separate repository).
+export const websiteRepo = {
+  owner: 'alpha-virgo-18',
+  name: 'cpu-scheduling-simulator-website',
+  get url() {
+    return `https://github.com/${this.owner}/${this.name}`;
+  },
+};
+
 // Newest first.
 export const releases = [
   {

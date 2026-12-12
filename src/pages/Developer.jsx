@@ -4,7 +4,7 @@ import Section from '../components/Section.jsx';
 import Seo from '../components/Seo.jsx';
 import TechLogo from '../components/TechLogo.jsx';
 import { profile } from '../data/developer-profile.js';
-import { developer, repo, technologies } from '../data/site.js';
+import { developer, repo, technologies, websiteRepo } from '../data/site.js';
 import styles from './Developer.module.css';
 
 function TechList({ items }) {
@@ -107,9 +107,13 @@ export default function Developer() {
         <h3 className={styles.techHeading}>This website</h3>
         <TechList items={technologies.website} />
         <p className={styles.note}>
-          Source code for both:{' '}
+          Source code: the app at{' '}
           <a href={repo.url}>
             github.com/{repo.owner}/{repo.name}
+          </a>{' '}
+          and this website at{' '}
+          <a href={websiteRepo.url}>
+            github.com/{websiteRepo.owner}/{websiteRepo.name}
           </a>
           . Product names and logos are trademarks of their respective owners.
         </p>

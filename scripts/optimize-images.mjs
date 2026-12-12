@@ -1,5 +1,6 @@
 // Turns the app screenshots into WebP and PNG at 1x and 2x, and builds the favicon,
-// the Apple touch icon and the Open Graph image from the app's real logo files.
+// the Apple touch icon and the Open Graph image from the app's real logo files
+// (copies in src/assets/brand/, taken from the app's assets/ folder).
 //
 //   npm run images                 (reads scripts/.captures, see capture_app_screenshots.py)
 //   npm run images -- <folder>     (any folder of 2160 x 1350 PNG screenshots)
@@ -11,7 +12,7 @@ import sharp from 'sharp';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '..');
-const project = path.resolve(site, '..');
+const brand = path.join(site, 'src', 'assets', 'brand'); // copies of the app's logo files
 const input = path.resolve(process.argv[2] ?? path.join(here, '.captures'));
 const out = path.join(site, 'public', 'screenshots');
 const WIDTH_1X = 1080;
@@ -47,14 +48,14 @@ async function screenshots() {
 
 async function icons() {
   const pub = path.join(site, 'public');
-  await copyFile(path.join(project, 'assets', 'logo-small.svg'), path.join(pub, 'favicon.svg'));
-  const logo = await readFile(path.join(project, 'assets', 'logo.svg'));
+  await copyFile(path.join(brand, 'logo-small.svg'), path.join(pub, 'favicon.svg'));
+  const logo = await readFile(path.join(brand, 'logo.svg'));
   await sharp(logo, { density: 300 })
     .resize(180, 180)
     .flatten({ background: '#ffffff' })
     .png()
     .toFile(path.join(pub, 'apple-touch-icon.png'));
-  await sharp(path.join(project, 'assets', 'app.ico'))
+  await sharp(path.join(brand, 'app.ico'))
     .png()
     .toFile(path.join(pub, 'favicon-48.png'))
     .catch(() =>
@@ -67,7 +68,7 @@ async function ogImage() {
   const H = 630;
   const shotPath = path.join(input, 'light_simulation.png');
   if (!existsSync(shotPath)) return false;
-  const logo = await sharp(await readFile(path.join(project, 'assets', 'logo.svg')), {
+  const logo = await sharp(await readFile(path.join(brand, 'logo.svg')), {
     density: 400,
   })
     .resize(132, 132)

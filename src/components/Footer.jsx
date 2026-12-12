@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { developer, latest, license, manual, product, repo } from '../data/site.js';
+import { developer, latest, license, manual, product, repo, websiteRepo } from '../data/site.js';
 import { LogoMark } from './Brand.jsx';
 import TechLogo from './TechLogo.jsx';
 import styles from './Footer.module.css';
@@ -22,7 +22,8 @@ const columns = [
       { to: '/security', label: 'Security' },
       { to: '/privacy', label: 'Privacy' },
       { to: '/license', label: 'License' },
-      { href: repo.url, label: 'Source code on GitHub', external: true },
+      { href: repo.url, label: 'App source code', external: true },
+      { href: websiteRepo.url, label: 'Website source code', external: true },
     ],
   },
   {

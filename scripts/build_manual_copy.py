@@ -1,22 +1,29 @@
 r"""Build the website's copy of the user manual with the "Demo Student" demo account.
 
-Usage (from the project folder, with the app's virtual environment):
-    venv\Scripts\python.exe website\scripts\build_manual_copy.py
+Usage (from this repository, with the desktop app's virtual environment):
+    ..\CPU_Scheduling_Simulator\venv\Scripts\python.exe scripts\build_manual_copy.py
 
-Uses the app's own manual builder (docs/build_manual.py and reports/manual.py) without
-changing it; only the demo account shown in the screenshots differs. Writes
-website/public/docs/User_Manual.pdf. The app's docs/User_Manual.pdf is left untouched.
+The app is expected in ..\CPU_Scheduling_Simulator (set CPU_SIM_APP_DIR to use another
+folder). Uses the app's own manual builder (docs/build_manual.py and reports/manual.py)
+without changing it; only the demo account shown in the screenshots differs. Writes
+public/docs/User_Manual.pdf. The app's docs/User_Manual.pdf is left untouched.
 """
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parents[2]
+WEBSITE_DIR = Path(__file__).resolve().parents[1]
+# The desktop app's folder: CPU_SIM_APP_DIR if set, else the sibling folder
+# ..\\CPU_Scheduling_Simulator next to this repository.
+PROJECT_DIR = Path(os.environ.get("CPU_SIM_APP_DIR", WEBSITE_DIR.parent / "CPU_Scheduling_Simulator")).resolve()
+if not (PROJECT_DIR / "main.py").is_file():
+    sys.exit(f"Desktop app not found in {PROJECT_DIR}; set CPU_SIM_APP_DIR to its folder.")
 sys.path.insert(0, str(PROJECT_DIR))
 
-OUTPUT = Path(__file__).resolve().parents[1] / "public" / "docs" / "User_Manual.pdf"
+OUTPUT = WEBSITE_DIR / "public" / "docs" / "User_Manual.pdf"
 
 
 def main() -> int:
