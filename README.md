@@ -103,9 +103,9 @@ e2e/           Playwright
 
 `vercel.json` sets the framework (Vite), clean URLs, long caching for hashed assets and the
 security headers (Content-Security-Policy, `X-Frame-Options: DENY`, `nosniff`,
-`Referrer-Policy`, `Permissions-Policy`, HSTS). Deploy with `npx vercel --prod`, or connect
-this repository in the Vercel dashboard (framework Vite, build `npm run build`, output `dist`)
-to deploy on every push.
+`Referrer-Policy`, `Permissions-Policy`, HSTS). This repository is connected to the Vercel
+project: every push to `main` deploys to production, and other branches get preview URLs.
+A manual deploy is still possible with `npx vercel --prod`.
 
 ## Licence
 
